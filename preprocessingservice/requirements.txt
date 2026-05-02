@@ -1,0 +1,9 @@
+# Preprocessing Service Requirements
+
+Flask==3.0.0
+gunicorn==21.2.0
+flask-cors==4.0.0
+
+# Candidates may want to add:
+# - prometheus-client for metrics
+# - Additional text processing libraries

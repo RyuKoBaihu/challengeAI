@@ -1,0 +1,65 @@
+{
+  "description": "Sample test inputs for sentiment analysis",
+  "inputs": [
+    {
+      "id": "positive_1",
+      "text": "This product is absolutely amazing! I love it so much.",
+      "expected_sentiment": "positive",
+      "description": "Clear positive sentiment"
+    },
+    {
+      "id": "negative_1",
+      "text": "This is terrible and disappointing. Worst purchase ever.",
+      "expected_sentiment": "negative",
+      "description": "Clear negative sentiment"
+    },
+    {
+      "id": "neutral_1",
+      "text": "The item arrived on time and matches the description.",
+      "expected_sentiment": "neutral",
+      "description": "Neutral factual statement"
+    },
+    {
+      "id": "positive_2",
+      "text": "Excellent service! Highly recommend. Five stars!",
+      "expected_sentiment": "positive",
+      "description": "Enthusiastic positive"
+    },
+    {
+      "id": "negative_2",
+      "text": "Complete waste of money. Don't buy this product.",
+      "expected_sentiment": "negative",
+      "description": "Strong negative warning"
+    },
+    {
+      "id": "neutral_2",
+      "text": "Standard quality product at a reasonable price.",
+      "expected_sentiment": "neutral",
+      "description": "Balanced neutral assessment"
+    },
+    {
+      "id": "mixed_1",
+      "text": "Great quality but expensive and shipping was slow.",
+      "expected_sentiment": "neutral",
+      "description": "Mixed sentiment - could be classified as neutral or positive"
+    },
+    {
+      "id": "short_positive",
+      "text": "Love it!",
+      "expected_sentiment": "positive",
+      "description": "Very short positive"
+    },
+    {
+      "id": "short_negative",
+      "text": "Hate it.",
+      "expected_sentiment": "negative",
+      "description": "Very short negative"
+    },
+    {
+      "id": "ambiguous_1",
+      "text": "It's okay I guess.",
+      "expected_sentiment": "neutral",
+      "description": "Ambiguous lukewarm response"
+    }
+  ]
+}

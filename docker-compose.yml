@@ -1,0 +1,100 @@
+version: '3.8'
+
+# QA Automation Engineer Challenge
+# Run with: docker-compose up
+#
+# This compose file sets up a complete testing environment with:
+# - ML API (sentiment analysis simulation)
+# - Preprocessing service (text transformation)
+# - Web frontend (interactive testing interface)
+#
+# All services include health checks and are ready for testing out of the box.
+
+services:
+  # ML Model API - Simulates machine learning inference
+  api:
+    build:
+      context: ./sampleapi
+      dockerfile: Dockerfile
+    container_name: ml-api
+    ports:
+      - "${API_PORT:-5000}:5000"
+    env_file:
+      - .env
+    environment:
+      - PORT=5000
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+    restart: unless-stopped
+
+    networks:
+      - ml-network
+
+  # Preprocessing Service - Text transformation and cleaning
+  preprocessing:
+    build:
+      context: ./preprocessingservice
+      dockerfile: Dockerfile
+    container_name: preprocessingservice
+    ports:
+      - "${PREPROCESSING_PORT:-5001}:5001"
+    env_file:
+      - .env
+    environment:
+      - PORT=5001
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+    restart: unless-stopped
+
+    networks:
+      - ml-network
+
+  # Web Frontend - Interactive testing interface
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ml-frontend
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    env_file:
+      - .env
+    depends_on:
+      api:
+        condition: service_healthy
+      preprocessing:
+        condition: service_healthy
+
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+    restart: unless-stopped
+
+    networks:
+      - ml-network
+
+networks:
+  ml-network:
+    driver: bridge
+    name: ml-testing-network
+
+# Volumes can be added here for persistent data if needed
+# volumes:
+#   test-results:
+#   logs:

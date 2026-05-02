@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker exec -i ml-api bash -c 'python3 -c \"\"from llm_simulator import LLMSimulator; s = LLMSimulator\\(\\); text = \\\\\"\"This product is absolutely amazing! I love it so much.\\\\\"\"; print\\(\\\\\"\"=== Config ===\\\\\"\" + str\\(s.get_config\\(\\)\\)\\); results = [s.predict_sentiment\\(text\\) for i in range\\(10\\)]; [print\\(str\\(i\\) + \\\\\"\". \\\\\"\" + r[\\\\\"\"sentiment\\\\\"\"] + \\\\\"\" - \\\\\"\" + str\\(r[\\\\\"\"confidence\\\\\"\"]\\) + \\\\\"\" - \\\\\"\" + str\\(r[\\\\\"\"metadata\\\\\"\"][\\\\\"\"is_hallucination\\\\\"\"]\\)\\) for i, r in enumerate\\(results, 1\\)]\"\"')"
+    ]
+  }
+}

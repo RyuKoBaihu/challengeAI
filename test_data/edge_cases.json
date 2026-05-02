@@ -1,0 +1,65 @@
+{
+  "description": "Edge cases and boundary conditions for testing",
+  "cases": [
+    {
+      "id": "empty_string",
+      "text": "",
+      "expected_status": 400,
+      "description": "Empty string should be rejected"
+    },
+    {
+      "id": "whitespace_only",
+      "text": "   ",
+      "expected_status": 400,
+      "description": "Whitespace-only string should be rejected"
+    },
+    {
+      "id": "very_long_text",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.",
+      "expected_status": 200,
+      "description": "Very long text (should be accepted)"
+    },
+    {
+      "id": "special_characters",
+      "text": "Check out my website: http://example.com and email me at test@example.com!!!",
+      "expected_status": 200,
+      "description": "Text with URLs and special characters"
+    },
+    {
+      "id": "unicode_characters",
+      "text": "This is great! 🎉 Amazing product 😊 五星好评",
+      "expected_status": 200,
+      "description": "Unicode characters including emojis and non-Latin scripts"
+    },
+    {
+      "id": "numbers_only",
+      "text": "123456789",
+      "expected_status": 200,
+      "description": "Only numbers"
+    },
+    {
+      "id": "mixed_languages",
+      "text": "This product is muy bueno! J'adore!",
+      "expected_status": 200,
+      "description": "Mixed language text"
+    },
+    {
+      "id": "html_tags",
+      "text": "<script>alert('test')</script> This product is good",
+      "expected_status": 200,
+      "description": "Text with HTML/script tags (security test)"
+    },
+    {
+      "id": "sql_injection",
+      "text": "'; DROP TABLE users; -- This is great!",
+      "expected_status": 200,
+      "description": "SQL injection attempt (should be handled safely)"
+    },
+    {
+      "id": "single_character",
+      "text": "a",
+      "expected_status": 200,
+      "description": "Single character"
+    }
+  ]
+}
